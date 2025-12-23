@@ -49,7 +49,7 @@ class ThumbnailStrip(QWidget):
 
         # 中间：导航按钮和计数
         self.prev_button = QPushButton("◀")
-        self.prev_button.setFixedWidth(36)
+        self.prev_button.setFixedWidth(42)
         nav_layout.addWidget(self.prev_button)
 
         self.index_label = QLabel("0 / 0")
@@ -58,7 +58,7 @@ class ThumbnailStrip(QWidget):
         nav_layout.addWidget(self.index_label)
 
         self.next_button = QPushButton("▶")
-        self.next_button.setFixedWidth(36)
+        self.next_button.setFixedWidth(42)
         nav_layout.addWidget(self.next_button)
 
         nav_layout.addStretch()
@@ -80,7 +80,7 @@ class ThumbnailStrip(QWidget):
         self.list_widget.setIconSize(QSize(*THUMBNAIL_SIZE))
         self.list_widget.setSpacing(5)
         # 高度 = 图标高度 + 文字高度 + 间距 + 滚动条
-        self.list_widget.setFixedHeight(THUMBNAIL_SIZE[1] + 45)
+        self.list_widget.setFixedHeight(THUMBNAIL_SIZE[1] + 55)
         self.list_widget.setHorizontalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOn
         )
