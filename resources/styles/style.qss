@@ -52,6 +52,31 @@ QComboBox::down-arrow {
     height: 10px;
 }
 
+/* 下拉框弹出列表 */
+QComboBox QAbstractItemView {
+    border: 1px solid #ccc;
+    background-color: white;
+    selection-background-color: #007bff;
+    selection-color: white;
+    outline: none;
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 5px 10px;
+    min-height: 24px;
+    color: #333;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #e9e9e9;
+    color: #333;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #007bff;
+    color: white;
+}
+
 /* 单选按钮 */
 QRadioButton {
     spacing: 5px;

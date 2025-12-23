@@ -49,12 +49,13 @@ class ControlPanel(QWidget):
         # 数据集选择
         data_layout.addWidget(QLabel("Dataset:"))
         self.dataset_combo = QComboBox()
-        self.dataset_combo.setMinimumWidth(180)
+        self.dataset_combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         data_layout.addWidget(self.dataset_combo)
 
         # 产品选择
         data_layout.addWidget(QLabel("Product:"))
         self.product_combo = QComboBox()
+        self.product_combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         data_layout.addWidget(self.product_combo)
 
         # Split 选择
@@ -74,6 +75,7 @@ class ControlPanel(QWidget):
         # 缺陷类型选择
         data_layout.addWidget(QLabel("Defect Type:"))
         self.defect_combo = QComboBox()
+        self.defect_combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         data_layout.addWidget(self.defect_combo)
 
         layout.addWidget(data_group)

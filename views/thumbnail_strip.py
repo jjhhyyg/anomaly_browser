@@ -40,8 +40,16 @@ class ThumbnailStrip(QWidget):
         # 导航栏
         nav_layout = QHBoxLayout()
 
-        self.prev_button = QPushButton("<")
-        self.prev_button.setFixedWidth(40)
+        # 左侧：快捷键说明
+        self.shortcut_label = QLabel("← → : Switch")
+        self.shortcut_label.setStyleSheet("color: #888; font-size: 11px;")
+        nav_layout.addWidget(self.shortcut_label)
+
+        nav_layout.addStretch()
+
+        # 中间：导航按钮和计数
+        self.prev_button = QPushButton("◀")
+        self.prev_button.setFixedWidth(36)
         nav_layout.addWidget(self.prev_button)
 
         self.index_label = QLabel("0 / 0")
@@ -49,27 +57,30 @@ class ThumbnailStrip(QWidget):
         self.index_label.setMinimumWidth(80)
         nav_layout.addWidget(self.index_label)
 
-        self.next_button = QPushButton(">")
-        self.next_button.setFixedWidth(40)
+        self.next_button = QPushButton("▶")
+        self.next_button.setFixedWidth(36)
         nav_layout.addWidget(self.next_button)
 
         nav_layout.addStretch()
 
-        # 文件名标签
+        # 右侧：文件名标签
         self.filename_label = QLabel("")
         self.filename_label.setStyleSheet("color: #666;")
+        self.filename_label.setMinimumWidth(150)
+        self.filename_label.setAlignment(Qt.AlignmentFlag.AlignRight)
         nav_layout.addWidget(self.filename_label)
 
         layout.addLayout(nav_layout)
 
-        # 缩略图列表
+        # 缩略图列表 - 增加高度以容纳文字
         self.list_widget = QListWidget()
         self.list_widget.setFlow(QListWidget.Flow.LeftToRight)
         self.list_widget.setWrapping(False)
         self.list_widget.setViewMode(QListWidget.ViewMode.IconMode)
         self.list_widget.setIconSize(QSize(*THUMBNAIL_SIZE))
         self.list_widget.setSpacing(5)
-        self.list_widget.setFixedHeight(THUMBNAIL_SIZE[1] + 30)
+        # 高度 = 图标高度 + 文字高度 + 间距 + 滚动条
+        self.list_widget.setFixedHeight(THUMBNAIL_SIZE[1] + 45)
         self.list_widget.setHorizontalScrollBarPolicy(
             Qt.ScrollBarPolicy.ScrollBarAlwaysOn
         )
