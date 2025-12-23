@@ -2,7 +2,7 @@
 from typing import Optional
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QTableWidget, QTableWidgetItem,
-    QComboBox, QLabel, QPushButton, QHeaderView, QTabWidget, QWidget
+    QComboBox, QLabel, QPushButton, QHeaderView, QTabWidget, QWidget, QListView
 )
 from PySide6.QtCore import Qt
 
@@ -32,6 +32,7 @@ class StatsDialog(QDialog):
         selector_layout = QHBoxLayout()
         selector_layout.addWidget(QLabel("Dataset:"))
         self.dataset_combo = QComboBox()
+        self.dataset_combo.setView(QListView())
         self.dataset_combo.setMinimumWidth(150)
         self.dataset_combo.currentTextChanged.connect(self._on_dataset_changed)
         selector_layout.addWidget(self.dataset_combo)
@@ -76,6 +77,7 @@ class StatsDialog(QDialog):
         defect_selector_layout = QHBoxLayout()
         defect_selector_layout.addWidget(QLabel("Product:"))
         self.product_combo = QComboBox()
+        self.product_combo.setView(QListView())
         self.product_combo.setMinimumWidth(150)
         self.product_combo.currentTextChanged.connect(self._on_product_changed)
         defect_selector_layout.addWidget(self.product_combo)

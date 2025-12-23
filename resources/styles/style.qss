@@ -56,8 +56,8 @@ QComboBox::down-arrow {
 QComboBox QAbstractItemView {
     border: 1px solid #ccc;
     background-color: white;
-    selection-background-color: #007bff;
-    selection-color: white;
+    selection-background-color: #e9e9e9;
+    selection-color: #333;
     outline: none;
 }
 
@@ -73,8 +73,8 @@ QComboBox QAbstractItemView::item:hover {
 }
 
 QComboBox QAbstractItemView::item:selected {
-    background-color: #007bff;
-    color: white;
+    background-color: #e9e9e9;
+    color: #333;
 }
 
 /* 单选按钮 */
