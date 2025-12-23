@@ -56,7 +56,7 @@ class ControlPanel(QWidget):
         # 产品选择
         data_layout.addWidget(QLabel("Product:"))
         self.product_combo = QComboBox()
-        self.product_combo.setView(QListView())
+        self.product_combo.setView(QListView(self.product_combo))
         self.product_combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         data_layout.addWidget(self.product_combo)
 
@@ -77,7 +77,7 @@ class ControlPanel(QWidget):
         # 缺陷类型选择
         data_layout.addWidget(QLabel("Defect Type:"))
         self.defect_combo = QComboBox()
-        self.defect_combo.setView(QListView())
+        self.defect_combo.setView(QListView(self.defect_combo))
         self.defect_combo.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         data_layout.addWidget(self.defect_combo)
 
